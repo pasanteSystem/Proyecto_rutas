@@ -1,0 +1,541 @@
+:root {
+    --primary-color: #1e3a8a;
+    --secondary-color: #3b82f6;
+    --bg-color: #f3f4f6;
+    --text-color: #374151;
+    --white: #ffffff;
+    --sidebar-width: 260px;
+    --success: #10b981;
+    --warning: #f59e0b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* 100% de la altura de la ventana */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* --- HEADER --- */
+.main-header {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    z-index: 1001;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: none;
+    /* Oculto en desktop */
+}
+
+/* --- LAYOUT --- */
+.container {
+    display: flex;
+    flex: 1;
+    /* Esto empuja al footer hacia abajo */
+    padding-top: 60px;
+    /* Espacio para el header fijo */
+}
+
+/* --- SIDEBAR RESPONSIVO --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--white);
+    height: calc(100vh - 60px);
+    position: fixed;
+    border-right: 1px solid #ddd;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding-top: 1rem;
+}
+
+
+.sidebar ul li a {
+    display: block;
+    padding: 0.8rem 1.5rem;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.sidebar ul li a.active {
+    background: #eff6ff;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background-color: #eff6ff;
+    color: var(--secondary-color);
+    border-left: 4px solid var(--secondary-color);
+}
+
+.sidebar ul li a.logout {
+    margin-top: 2rem;
+    color: #ef4444;
+}
+
+/* --- CONTENT --- */
+.content {
+    margin-left: var(--sidebar-width);
+    padding: 2rem;
+    width: 100%;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* --- TABLA --- */
+.table-container {
+    background: var(--white);
+    border-radius: 8px;
+    overflow-x: auto;
+    /* Permite scroll si la tabla es muy ancha */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+    /* Asegura que no se amontone el texto */
+}
+
+th,
+td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f9fafb;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+.status {
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.status.pendiente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status.en-ruta {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.btn-edit {
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* --- FOOTER --- */
+.main-footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: #1f2937;
+    color: white;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* --- MEDIA QUERIES (RESPONSIVIDAD) --- */
+@media (max-width: 769px) {
+    .menu-toggle {
+        display: block;
+    }
+
+
+    /* Mostrar botón hamburguesa */
+
+    .sidebar {
+        left: -100%;
+        /* Esconder fuera de la pantalla */
+    }
+
+    .sidebar.active {
+        left: 0;
+        /* Mostrar cuando se activa */
+    }
+
+    .content {
+        margin-left: 0;
+        /* Ocupar toda la pantalla */
+        padding: 1rem;
+    }
+
+    .content-header h2 {
+        font-size: 1.2rem;
+    }
+}
+
+/* --- ESTILOS DEL FORMULARIO --- */
+.main-form {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 columnas en desktop */
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* --- BOTONES --- */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    border-top: 1px solid #eee;
+    padding-top: 1.5rem;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-secondary {
+    background: #e5e7eb;
+    color: #4b5563;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* --- RESPONSIVIDAD DEL FORMULARIO --- */
+@media (max-width: 1024px) {
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 columnas en tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        /* 1 columna en móviles */
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+}
+
+.content-section {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-group textarea {
+    padding: 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    outline: none;
+    resize: vertical;
+    /* Permite estirar hacia abajo pero no hacia los lados */
+    font-family: inherit;
+}
+
+.form-group textarea:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Badge de conteo */
+.badge-pending {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Estilo de la ruta en la tabla */
+.route-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.route-info i {
+    color: var(--secondary-color);
+}
+
+.loc {
+    font-weight: 500;
+}
+
+/* Selectores dentro de la tabla */
+.select-assign {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    width: 100%;
+}
+
+/* Botón Aprobar */
+.btn-approve {
+    background: #10b981;
+    /* Verde esmeralda */
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn-approve:hover {
+    background: #059669;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para el Dropdown */
+.dropdown-container {
+    display: none;
+    /* Oculto por defecto */
+    background-color: #f9fafb;
+    padding-left: 15px;
+}
+
+.dropdown-container a {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.5rem !important;
+}
+
+.arrow {
+    margin-left: auto;
+    /* Empuja la flecha a la derecha */
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+}
+
+/* Cuando el menú esté abierto */
+.dropdown.active .dropdown-container {
+    display: block;
+}
+
+.dropdown.active .arrow {
+    transform: rotate(180deg);
+    /* La flecha gira hacia arriba */
+}
+
+.dropdown-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Estilo para resaltar documentos vencidos o por vencer */
+.doc-warning {
+    border-left: 4px solid #ef4444;
+    /* Rojo */
+    background-color: #fef2f2;
+}
+
+.form-group i {
+    color: var(--secondary-color);
+    margin-right: 5px;
+}
+
+.form-container-box,
+.list-container-box {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sub-title {
+    margin-bottom: 1.2rem;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.separator {
+    margin: 2rem 0;
+    border: 0;
+    border-top: 2px dashed #ccc;
+}
+
+.btn-edit-table {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.btn-edit-table:hover {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.text-danger {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+/* Resaltado de filas o textos vencidos */
+.row-expired {
+    background-color: #fff1f0 !important;
+}
+
+.text-expired {
+    color: #cf1322;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.badge-success {
+    background: #f6ffed;
+    color: #389e0d;
+    border: 1px solid #b7eb8f;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.badge-danger {
+    background: #fff1f0;
+    color: #cf1322;
+    border: 1px solid #ffa39e;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.date-input-control:focus {
+    border-color: #ff4d4f !important;
+    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
+}
+
+.badge-blue {
+    background: #e6f7ff;
+    color: #1890ff;
+    border: 1px solid #91d5ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+/* Para que los inputs deshabilitados se vean claramente diferentes */
+input:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+    border-color: #d9d9d9;
+}
